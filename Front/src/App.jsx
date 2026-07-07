@@ -1,13 +1,15 @@
-import Sidebar from './components/Sidebar';
+import { Routes, Route } from 'react-router-dom';
+import AppLayout from './components/AppLayout';
 import StateDetail from './components/StateDetail';
 import './App.css';
 
 export default function App() {
   return (
-    <div className="app">
-      <Sidebar title="States" />
-      <Sidebar title="Search States" isSearchAvailable />
-      <StateDetail />
-    </div>
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route index element={<StateDetail />} />
+        <Route path="state/:name" element={<StateDetail />} />
+      </Route>
+    </Routes>
   );
 }

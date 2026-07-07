@@ -1,13 +1,15 @@
-const API_BASE = '';
+function toApiPath(detailUrl) {
+  return new URL(detailUrl, window.location.origin).pathname;
+}
 
 export async function fetchStates() {
-  const res = await fetch(`${API_BASE}/states`);
+  const res = await fetch('/states');
   if (!res.ok) throw new Error('Failed to fetch states');
   return res.json();
 }
 
-export async function fetchState(name) {
-  const res = await fetch(`${API_BASE}/state/${encodeURIComponent(name)}`);
+export async function fetchStateDetail(detailUrl) {
+  const res = await fetch(toApiPath(detailUrl));
   if (!res.ok) throw new Error('Failed to fetch state');
   return res.json();
 }

@@ -1,6 +1,8 @@
+import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { fetchState } from '../api';
-import { useHighlightedState, useSelectedState } from '../hooks/useAppState';
+import { fetchStateDetail, fetchStates } from '../api';
+import { useAppState } from '../context/AppStateContext';
+import { useSelectedState } from '../hooks/useSelectedState';
 
 function formatNumber(n) {
   return n.toLocaleString('en-US');
@@ -8,13 +10,23 @@ function formatNumber(n) {
 
 export default function StateDetail() {
   const { selectedState } = useSelectedState();
-  const { highlightedStates } = useHighlightedState();
-  const isHighlighted = selectedState !== null && highlightedStates.includes(selectedState);
+  const { isHighlighted } = useAppState();
+  const highlighted = selectedState !== null && isHighlighted(selectedState);
+
+  const { data: states, isLoading: statesLoading } = useQuery({
+    queryKey: ['states'],
+    queryFn: fetchStates,
+  });
+
+  const selectedMeta = useMemo(
+    () => states?.find((s) => s.state === selectedState),
+    [states, selectedState],
+  );
 
   const { data, isLoading, error } = useQuery({
-    queryKey: ['state', selectedState],
-    queryFn: () => fetchState(selectedState),
-    enabled: !!selectedState,
+    queryKey: ['state', selectedMeta?.detail],
+    queryFn: () => fetchStateDetail(selectedMeta.detail),
+    enabled: !!selectedMeta?.detail,
   });
 
   if (!selectedState) {
@@ -23,6 +35,10 @@ export default function StateDetail() {
         <p className="placeholder">Select a state from the sidebar</p>
       </main>
     );
+  }
+
+  if (statesLoading || !selectedMeta) {
+    return <main className="main"><p className="main-status">Loading…</p></main>;
   }
 
   if (isLoading) {
@@ -40,11 +56,11 @@ export default function StateDetail() {
   const populationMismatch = countyPopulationTotal !== data.population;
 
   return (
-    <main className={`main${isHighlighted ? ' main-highlighted' : ''}`}>
+    <main className={`main${highlighted ? ' main-highlighted' : ''}`}>
       <header className="state-header">
         <div className="state-title-row">
           <h1>{data.state}</h1>
-          {isHighlighted && (
+          {highlighted && (
             <span className="state-highlight-badge">Highlighted</span>
           )}
           {populationMismatch ? (

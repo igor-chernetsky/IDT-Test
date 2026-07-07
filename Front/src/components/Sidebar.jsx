@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchStates } from '../api';
-import { useHighlightedState, useSelectedState } from '../hooks/useAppState';
+import { useAppState } from '../context/AppStateContext';
+import { useSelectedState } from '../hooks/useSelectedState';
 
 export default function Sidebar({ title, isSearchAvailable }) {
   const [search, setSearch] = useState('');
   const { selectedState, selectState } = useSelectedState();
-  const { highlightedStates, toggleHighlight } = useHighlightedState();
+  const { highlightedStates, toggleHighlight } = useAppState();
   const { data: states, isLoading, error } = useQuery({
     queryKey: ['states'],
     queryFn: fetchStates,
@@ -58,7 +59,7 @@ export default function Sidebar({ title, isSearchAvailable }) {
                   selectedState === s.state && 'selected',
                   highlightedStates.includes(s.state) && 'highlighted',
                 ].filter(Boolean).join(' ')}
-                onClick={() => selectState(s.state)}
+                onClick={() => selectState(s)}
                 onDoubleClick={() => toggleHighlight(s.state)}
               >
                 {s.state}

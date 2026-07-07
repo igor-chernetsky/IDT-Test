@@ -306,8 +306,8 @@
   .sidebar {
     width: 100%;
     min-width: 0;
-    flex: 0 0 33.333vh;
-    height: 33.333vh;
+    flex: 0 0 25vh;
+    height: 25vh;
   }
 
   .sidebar-searchable {
@@ -316,17 +316,37 @@
   }
 
   .main {
-    flex: 0 0 33.333vh;
-    height: 33.333vh;
+    flex: 0 0 50vh;
+    height: 50vh;
     padding: 1rem 1.25rem;
-  }
-
-  .placeholder {
-    margin-top: 1rem;
+    overflow-y: auto;
+    display: block;
   }
 
   .state-header {
     margin-bottom: 0.75rem;
+  }
+
+  .counties-section {
+    flex: none;
+    min-height: auto;
+    display: block;
+  }
+
+  .counties-table-wrapper {
+    flex: none;
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .counties-table-body {
+    flex: none;
+    min-height: auto;
+    overflow-y: visible;
+  }
+
+  .placeholder {
+    margin-top: 1rem;
   }
 
   .state-title-row {
