@@ -1,0 +1,353 @@
+.app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: #1a1a2e;
+  color: #e8e8f0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-title {
+  margin: 0;
+  padding: 1.25rem 1rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8888aa;
+}
+
+.sidebar-searchable {
+  border-left: 1px solid #2a2a45;
+}
+
+.sidebar-search {
+  padding: 0 0.75rem 0.75rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #3a3a55;
+  border-radius: 6px;
+  background: #12121f;
+  color: #e8e8f0;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.search-input::placeholder {
+  color: #666680;
+}
+
+.search-input:focus {
+  border-color: #4f6ef7;
+}
+
+.sidebar-empty {
+  padding: 0.75rem;
+  font-size: 0.85rem;
+  color: #666680;
+  text-align: center;
+}
+
+.state-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.5rem 1rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.state-item {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #d0d0e0;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.state-item:hover {
+  background: #2a2a45;
+  color: #fff;
+}
+
+.state-item.selected {
+  background: #4f6ef7;
+  color: #fff;
+  font-weight: 500;
+}
+
+.state-item.highlighted {
+  box-shadow: inset 0 0 0 2px #f0c040;
+}
+
+.state-item.selected.highlighted {
+  box-shadow: inset 0 0 0 2px #ffe566;
+}
+
+.sidebar-status {
+  padding: 1rem;
+  font-size: 0.875rem;
+  color: #8888aa;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 2.5rem;
+}
+
+.main-highlighted {
+  box-shadow: inset 0 0 0 3px #f0c040;
+}
+
+.placeholder {
+  color: #888;
+  font-size: 1.1rem;
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.main-status {
+  color: #888;
+  font-size: 1rem;
+}
+
+.error {
+  color: #e05555;
+}
+
+.state-header {
+  flex-shrink: 0;
+  margin-bottom: 1.5rem;
+}
+
+.state-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.state-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.state-highlight-badge {
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  background: #fff8e6;
+  border: 1px solid #f0c040;
+  color: #7a5c00;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.state-stats {
+  display: flex;
+  gap: 2rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #888;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.population-warning {
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  background: #fff8e6;
+  border: 1px solid #f0d080;
+  color: #7a5c00;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.population-success {
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  background: #edf9f0;
+  border: 1px solid #9ed4ad;
+  color: #2d6a3e;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.counties-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.counties-section h2 {
+  flex-shrink: 0;
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.counties-table-wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.counties-table-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.counties-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.col-county {
+  width: 65%;
+}
+
+.col-population {
+  width: 35%;
+}
+
+.counties-table-header,
+.counties-table-footer {
+  flex-shrink: 0;
+}
+
+.counties-table th,
+.counties-table td {
+  padding: 0.65rem 1rem;
+  text-align: left;
+}
+
+.counties-table th {
+  background: #f0f1f5;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #666;
+}
+
+.counties-table-footer td {
+  background: #f0f1f5;
+  font-weight: 600;
+  border-top: 1px solid #e0e2e8;
+}
+
+.counties-table td:last-child,
+.counties-table th:last-child {
+  text-align: right;
+}
+
+.counties-table-body .counties-table tbody tr:nth-child(even) {
+  background: #fafbfc;
+}
+
+.counties-table-body .counties-table tbody tr:hover {
+  background: #eef1ff;
+}
+
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 33.333vh;
+    height: 33.333vh;
+  }
+
+  .sidebar-searchable {
+    border-left: none;
+    border-top: 1px solid #2a2a45;
+  }
+
+  .main {
+    flex: 0 0 33.333vh;
+    height: 33.333vh;
+    padding: 1rem 1.25rem;
+  }
+
+  .placeholder {
+    margin-top: 1rem;
+  }
+
+  .state-header {
+    margin-bottom: 0.75rem;
+  }
+
+  .state-title-row {
+    margin-bottom: 0.75rem;
+  }
+
+  .state-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .population-warning,
+  .population-success {
+    font-size: 0.75rem;
+  }
+
+  .counties-section h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+  }
+}
